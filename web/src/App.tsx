@@ -12,11 +12,24 @@ const STORAGE_KEY = "dc-experts-chats-v1";
 
 const MODEL_LABEL: Record<string, string> = { opus: "Opus", sonnet: "Sonnet", haiku: "Haiku" };
 
+/** Remove failed answers (and the question that got no answer) so they aren't kept in history. */
+function withoutErrors(msgs: Message[]): Message[] {
+  const out: Message[] = [];
+  for (const m of msgs) {
+    if (m.role === "assistant" && m.error && !m.content) {
+      if (out[out.length - 1]?.role === "user") out.pop();
+      continue;
+    }
+    out.push(m.error ? { ...m, error: undefined } : m);
+  }
+  return out;
+}
+
 function loadChats(): Record<string, Message[]> {
   try {
     const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "{}");
-    // Drop any half-finished answers from a previous visit.
-    for (const k of Object.keys(raw)) raw[k] = (raw[k] as Message[]).filter((m) => !m.pending);
+    // Drop half-finished answers and old error messages from a previous visit.
+    for (const k of Object.keys(raw)) raw[k] = withoutErrors(raw[k] as Message[]).filter((m) => !m.pending);
     return raw;
   } catch {
     return {};
@@ -62,7 +75,9 @@ export default function App() {
   const agent = selected === TEAM ? undefined : byName.get(selected);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(chats));
+    // Errors are shown now but never saved, so a fixed problem doesn't reappear after a reload.
+    const saved = Object.fromEntries(Object.entries(chats).map(([k, v]) => [k, withoutErrors(v)]));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
   }, [chats]);
   useEffect(() => {
     endRef.current?.scrollIntoView({ block: "end" });
