@@ -13,8 +13,6 @@ These are the experts a consultant would want around them while building the DC 
 | P5 | Communication Agent | Prepares emails and messages to landlords and property managers |
 | P6 | Project Manager Agent | Coordinates the other five and produces the final recommendations |
 
-> Note: [02-team-of-six.md](02-team-of-six.md) describes an earlier version of the team (Concierge, Listing Scout, Neighborhood Analyst, Budget Advisor, Lease & Compliance Advisor, Lead Broker). The six above are the current team. The intake and compliance work from that earlier version is now covered by the advisors below and by the shared skills.
-
 ---
 
 ## Part 1 — The experts
