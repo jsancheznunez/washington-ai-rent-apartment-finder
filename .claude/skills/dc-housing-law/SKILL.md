@@ -20,7 +20,7 @@ Primary source: `docs/06-dc-tenant-law.md`. Read it before answering. Key facts 
 | Deposit return | Within **45 days** of move-out, or written notice of deductions | stable |
 | Late fee | Max **5% of rent**, not before rent is **5 days** late, once per month | verify |
 | Rent control coverage | Generally pre-1976 buildings; exemptions incl. post-1975 buildings and owners of ≤ 4 units | per building |
-| Rent control cap 2026 (May 1 2026–Apr 30 2027) | 2.1% for elderly/disabled tenants; 4.8% reported for others | **verify both with RHC** |
+| Rent control cap 2026 (May 1 2026–Apr 30 2027) | **4.1%** standard (CPI-W 2.1% + 2%); **2.1%** elderly/disabled tenants — [OTA](https://ota.dc.gov/node/1816006), page dated Feb 2 2026 | verified 2026-12-06; refresh each spring |
 | Increase frequency | Once per 12 months, 30 days' written notice | stable |
 | Criminal history | No inquiry until after conditional offer | stable |
 | Source of income | Must accept vouchers; no minimum-income rule for income-based subsidy holders; no "no vouchers" ads | stable |
