@@ -1,0 +1,20 @@
+# Netlify builds the expert chat app in web/. No extra settings are needed in the Netlify UI:
+# just set the ANTHROPIC_API_KEY environment variable (and optionally APP_PASSCODE).
+[build]
+  base = "web"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

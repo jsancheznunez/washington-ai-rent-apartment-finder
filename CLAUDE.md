@@ -52,6 +52,10 @@ The Project Manager Agent gathers requirements, delegates to the Research, Locat
 Use the agent-builder agent to add an expert on DC parking permits (RPP) and wire it to the right skills.
 ```
 
+## Web app (talk to the team in a browser)
+
+`web/` is a React app with a sidebar of every agent (name, personality, model), a chat window, and an **Ask the whole team** option that routes through `expert-orchestrator`. It reads `.claude/agents/`, the skills and `knowledge/` **at build time**, so redeploy after changing an agent or its knowledge folder. Claude API calls run only in Netlify Functions using the `ANTHROPIC_API_KEY` environment variable. `netlify.toml` at the repo root configures the build. Deploy steps: [`web/README.md`](web/README.md).
+
 ## Brains, personalities and knowledge folders
 
 - **Brains:** each agent's `model:` is set by role — **opus** (9) for deep strategy, legal and finance judgment; **sonnet** (17) for most specialist work; **haiku** (3) for fast, simple table and template work. The full table with reasons, plus each agent's first name, voice and working style, is in [`docs/agent-brains.md`](docs/agent-brains.md).
