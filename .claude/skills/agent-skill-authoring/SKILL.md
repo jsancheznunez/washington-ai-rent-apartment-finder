@@ -44,6 +44,9 @@ Optional fields: `when_to_use`, `argument-hint`, `arguments`, `allowed-tools`, `
 4. **Shared knowledge goes in skills**, not copied into agent bodies. One skill, many agents.
 5. Every agent that produces facts lists `source-grounding`; every agent touching search, places, renters or landlords lists `fair-housing-guardrails`.
 6. Skills cite `docs/` files instead of duplicating large research.
+7. **Brain:** set `model:` by the rubric in `docs/agent-brains.md` — `opus` for deep strategy, legal or finance judgment; `sonnet` for most specialist work; `haiku` for fast, simple table/template work.
+8. **Personality:** a unique first name (check `docs/agent-brains.md`), a one-line voice and a one-line working style, in a `## Who you are` section placed before `## Expertise`.
+9. **Knowledge folder:** create `knowledge/<agent-name>/README.md` (what belongs there, how to add documents, what doesn't belong) and add a `## Your knowledge folder — read it first` section telling the agent to Glob and read it before every answer. Copy the wording from an existing agent.
 
 ## Procedure
 
@@ -52,7 +55,7 @@ Optional fields: `when_to_use`, `argument-hint`, `arguments`, `allowed-tools`, `
 3. Write/modify the file(s).
 4. Wire skills: add the skill name to each agent's `skills:` list that should use it.
 5. Validate: frontmatter starts on line 1; `name` unique; every skill listed in any agent exists in `.claude/skills/`; YAML parses.
-6. Update the agent/skill tables in `CLAUDE.md` and the skills matrix in `docs/expert-roster.md`.
+6. Update the agent/skill tables in `CLAUDE.md`, the skills matrix in `docs/expert-roster.md`, and the table in `docs/agent-brains.md`.
 7. Summarize what changed and why.
 
 ## Validation one-liner

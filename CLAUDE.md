@@ -3,6 +3,7 @@
 This project builds an AI-powered apartment finder for Washington, DC. It is organized as a team of **29 Claude Code subagents** and **28 shared skills**, all inside this repository:
 
 - Agents: `.claude/agents/<name>.md`
+- Agent knowledge: `knowledge/<agent-name>/`
 - Skills: `.claude/skills/<name>/SKILL.md`
 - Research: `docs/` (start with `docs/README.md`; the roster is `docs/expert-roster.md`)
 
@@ -50,6 +51,12 @@ The Project Manager Agent gathers requirements, delegates to the Research, Locat
 ```
 Use the agent-builder agent to add an expert on DC parking permits (RPP) and wire it to the right skills.
 ```
+
+## Brains, personalities and knowledge folders
+
+- **Brains:** each agent's `model:` is set by role — **opus** (9) for deep strategy, legal and finance judgment; **sonnet** (17) for most specialist work; **haiku** (3) for fast, simple table and template work. The full table with reasons, plus each agent's first name, voice and working style, is in [`docs/agent-brains.md`](docs/agent-brains.md).
+- **Personalities:** every agent has a first name (e.g. Morgan the orchestrator, Harper the tenant attorney, Jordan the project manager) and answers in its own voice. Personality never overrides accuracy, output formats or compliance rules.
+- **Knowledge folders:** every agent has `knowledge/<agent-name>/` and **reads it before answering**. Each folder's `README.md` says which documents belong there. Drop dated, sourced documents in the right folder to teach an agent; team-wide research stays in `docs/`.
 
 ## Agents and their skills
 
@@ -160,6 +167,7 @@ Each agent preloads the skills listed in its `skills:` frontmatter. Shared skill
 
 - Use `agent-builder` (or follow `.claude/skills/agent-skill-authoring/SKILL.md`).
 - One job per agent; shared knowledge goes in skills, not copied into agent prompts.
+- Every new agent gets a knowledge folder with a README, a brain chosen by the rubric in `docs/agent-brains.md`, and a unique first name, voice and working style; add it to that table.
 - Advisors are read-only (`Read, Grep, Glob, WebSearch, WebFetch, Skill`) unless they need Bash.
 - After any change, keep this file and `docs/expert-roster.md` in sync and run the validation check:
 
