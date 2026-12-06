@@ -19,6 +19,7 @@ These docs are the shared context for the team of six AI agents (the "synthetic 
 | 09 | [System Architecture](09-architecture.md) | Agent orchestration, data model, storage, tech stack | Engineers |
 | 10 | [Risks, Compliance & Ethics](10-risks-compliance-ethics.md) | Fair housing in AI, scams, privacy, hallucination control | Everyone |
 | 11 | [Glossary](11-glossary.md) | DC housing and product terms | Everyone |
+| — | [Expert Roster](expert-roster.md) | 21 advisor roles, one-line job descriptions, and 26 shared skills mapped to advisors and the six product employees | Consultant, everyone |
 
 ## Reading paths by role
 

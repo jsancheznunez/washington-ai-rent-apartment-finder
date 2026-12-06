@@ -1,0 +1,120 @@
+# Expert Roster — Advisors to the Project Consultant
+
+These are the experts a consultant would want around them while building the DC AI Apartment Finder. Each role is written so it can become its own **advisor agent**. They are separate from the six synthetic employees inside the product: the advisors help *design, check and improve* those employees.
+
+**The six product employees (the "team" being built):**
+
+| # | Employee | Responsibility |
+|---|----------|----------------|
+| P1 | Research Agent | Searches apartment listings in Washington |
+| P2 | Location Agent | Evaluates neighborhoods, transportation, safety information and nearby amenities |
+| P3 | Budget Agent | Compares rent, utilities, deposits and additional fees |
+| P4 | Apartment Analyst | Compares sizes, bedrooms, bathrooms, amenities and features |
+| P5 | Communication Agent | Prepares emails and messages to landlords and property managers |
+| P6 | Project Manager Agent | Coordinates the other five and produces the final recommendations |
+
+> Note: [02-team-of-six.md](02-team-of-six.md) describes an earlier version of the team (Concierge, Listing Scout, Neighborhood Analyst, Budget Advisor, Lease & Compliance Advisor, Lead Broker). The six above are the current team. The intake and compliance work from that earlier version is now covered by the advisors below and by the shared skills.
+
+---
+
+## Part 1 — The experts
+
+Grouped by domain. Each has a one-line job description, the research docs it relies on, and the product employees it mainly advises.
+
+### A. DC housing and real estate
+
+| ID | Expert | One-line job description | Key docs | Advises |
+|----|--------|--------------------------|----------|---------|
+| E01 | **DC Residential Leasing Broker** | Explains how DC rentals are actually found, shown, applied for and leased, so the agents copy real-world practice. | 04, 05 | P1, P4, P5, P6 |
+| E02 | **DC Rental Market Economist** | Interprets rent levels, comparables, concessions and seasonality so price judgments are grounded in market data. | 04, 07 | P1, P3, P6 |
+| E03 | **DC Neighborhood & Urban Planning Specialist** | Supplies accurate, neutral neighborhood knowledge (clusters, wards, quadrants, housing stock, development). | 05, 07 | P2 |
+| E04 | **Transit & Commute Analyst** | Designs commute measurement using Metro, bus, bikeshare and routing data. | 05, 07 | P2, P3 |
+| E05 | **Public Safety Data Analyst** | Defines how crime and incident data is shown fairly, with context and caveats. | 05, 07, 10 | P2 |
+| E06 | **Affordable Housing & Voucher Specialist** | Advises on Housing Choice Vouchers, DCHA payment standards, Inclusionary Zoning and income-restricted units. | 06, 07 | P1, P3, P5 |
+| E07 | **Property Management Operations Expert** | Explains how landlords and managers handle inquiries, fees, utilities (RUBS), screening and lease terms. | 04, 06 | P3, P4, P5 |
+| E08 | **Building & Unit Quality Inspector** | Defines what to compare in a unit (layout, square footage, condition, code issues) and what to ask on tours. | 06, 08 | P4 |
+
+### B. Legal, compliance and trust
+
+| ID | Expert | One-line job description | Key docs | Advises |
+|----|--------|--------------------------|----------|---------|
+| E09 | **DC Landlord–Tenant Attorney** | Keeps rent control, fee caps, deposits, screening and lease rules correct and current. | 06 | P3, P5, P6 |
+| E10 | **Fair Housing & Civil Rights Compliance Officer** | Prevents steering and discrimination in search, ranking, wording and messages, including source-of-income rules. | 06, 10 | All |
+| E11 | **Rental Fraud & Scam Investigator** | Defines scam patterns and checks (price outliers, payment requests, fake owners, reused photos). | 10 | P1, P5, P6 |
+| E12 | **Privacy & Data Licensing Counsel** | Governs what user data is collected and shared, and which listing and map sources may legally be used. | 07, 09, 10 | P1, P5, P6 |
+
+### C. Money and communication
+
+| ID | Expert | One-line job description | Key docs | Advises |
+|----|--------|--------------------------|----------|---------|
+| E13 | **Renter Personal Finance Advisor** | Builds the true-cost model: net effective rent, utilities, fees, move-in costs and affordability rules of thumb. | 04, 06, 08 | P3 |
+| E14 | **Business Communications Writer** | Sets tone, templates and etiquette for professional messages to landlords and property managers. | 03, 06, 10 | P5 |
+
+### D. AI, data and product
+
+| ID | Expert | One-line job description | Key docs | Advises |
+|----|--------|--------------------------|----------|---------|
+| E15 | **Multi-Agent AI Architect** | Designs how the six agents divide work, hand off tasks and recover from failures. | 03, 09 | P6, all |
+| E16 | **Prompt & Conversation Designer** | Writes agent instructions and the user conversation so agents ask good questions and explain clearly. | 02, 03, 10 | All |
+| E17 | **Real Estate Data Engineer** | Builds listing ingestion, cleanup, de-duplication, geocoding and the data model. | 07, 09 | P1, P2, P4 |
+| E18 | **Recommendation & Scoring Data Scientist** | Designs the ranking model, weights, missing-data handling and explanations. | 08 | P3, P4, P6 |
+| E19 | **AI Evaluation & QA Lead** | Builds test sets and audits for accuracy, grounding, hallucinations, fairness and scam detection. | 08, 10 | All |
+| E20 | **UX Researcher & Accessibility Designer** | Shapes the renter journey, comparison views and accessible interface around real renter needs. | 01, 08 | P4, P6 |
+| E21 | **Product Manager** | Owns scope, priorities, success metrics and the phased roadmap. | 01, 09 | P6 |
+
+---
+
+## Part 2 — Skills
+
+Each skill is a capability an agent needs. A skill is written once and shared by every agent that lists it.
+
+Agent codes: **E01–E21** = expert advisors above; **P1–P6** = product employees.
+
+| ID | Skill | What it lets an agent do | Expert agents | Product agents |
+|----|-------|--------------------------|---------------|----------------|
+| S01 | **DC Housing Law Lookup** | Look up current rent control, fee caps, deposit, screening and late-fee rules from a versioned, cited knowledge base | E06, E07, E09, E10, E11, E13, E14 | P3, P5, P6 |
+| S02 | **Fair Housing Guardrails** | Detect and block steering, protected-trait questions, coded neighborhood language and source-of-income discrimination | E01, E03, E05, E06, E10, E14, E16, E19 | P1, P2, P3, P4, P5, P6 |
+| S03 | **Listing Search & Normalization** | Query permitted listing sources and turn results into a standard listing record | E01, E02, E17 | P1 |
+| S04 | **Listing De-duplication & Freshness Check** | Merge the same unit from several sites and flag stale listings | E01, E17 | P1, P6 |
+| S05 | **DC Geocoding (MAR)** | Turn addresses into coordinates, quadrant, ward, ANC and neighborhood cluster | E03, E04, E05, E17 | P1, P2 |
+| S06 | **Commute Routing** | Compute door-to-door transit, walk, bike and drive times to the user's destinations | E04, E17 | P2, P3 |
+| S07 | **Transit Data (WMATA / GTFS / Bikeshare)** | Find nearby Metro stations, lines, bus routes, bikeshare docks and fares | E03, E04 | P2, P3 |
+| S08 | **Neighborhood Profile Builder** | Assemble neutral facts about an area: amenities, parks, groceries, noise sources, development | E01, E03 | P2 |
+| S09 | **Public Safety Data Reporting** | Pull dated incident counts by category within a radius and present them with caveats | E05, E10 | P2 |
+| S10 | **Open Data DC Access** | Query DC datasets: crime, permits, property records, business licenses, 311 requests, floodplains | E03, E05, E08, E09, E17 | P1, P2, P4 |
+| S11 | **Market Comparables Analysis** | Find comparable listings and place a price within its neighborhood and bedroom range | E01, E02, E13, E18 | P3, P4 |
+| S12 | **True Cost Calculator** | Compute net effective rent, estimated utilities, monthly fees and total move-in cost | E02, E07, E13 | P3 |
+| S13 | **Voucher & Affordable Housing Matching** | Check rent and utilities against DCHA payment standards and find income-restricted units | E06, E13 | P1, P3 |
+| S14 | **Rent Control Status Estimator** | Estimate whether a unit is likely rent controlled from year built and owner records | E02, E09 | P3, P4 |
+| S15 | **Unit & Amenity Comparison** | Compare size, bedrooms, bathrooms, layout, features and building amenities side by side | E01, E08, E18, E20 | P4, P6 |
+| S16 | **Lease & Fee Review** | Read listing terms or a lease and flag clauses or fees that may conflict with DC law | E07, E09, E11 | P3, P5 |
+| S17 | **Scam Detection** | Score listings for fraud signals and explain the reasons | E01, E11, E19 | P1, P5, P6 |
+| S18 | **Landlord Message Drafting** | Write clear, polite inquiry, tour-request, question and follow-up messages for the user to approve | E07, E14, E16 | P5 |
+| S19 | **Tour & Application Checklists** | Produce questions to ask, things to inspect and documents to prepare | E01, E07, E08 | P4, P5 |
+| S20 | **Scoring & Ranking Engine** | Apply weighted scores, handle missing data and rank apartments | E15, E18 | P6 |
+| S21 | **Recommendation Explanation Writer** | Turn scores into plain-language reasons, tradeoffs and comparison tables | E16, E18, E20 | P6 |
+| S22 | **Source Citation & Fact Grounding** | Attach a source and date to every fact and remove anything uncited | E02, E09, E12, E15, E19 | P1, P2, P3, P4, P5, P6 |
+| S23 | **Agent Task Coordination** | Plan work, dispatch tasks to agents, merge results and resolve conflicts | E15, E21 | P6 |
+| S24 | **User Requirements Intake** | Turn a conversation into a structured renter profile with priorities | E16, E20, E21 | P6 |
+| S25 | **Privacy & Data Handling** | Minimize, protect and share user data only with consent, and respect source licenses | E12, E15, E17 | P1, P5, P6 |
+| S26 | **Quality Evaluation & Testing** | Run test sets for accuracy, fairness, scam detection and consistency | E10, E19, E21 | P6 |
+
+### Skills per product employee (quick view)
+
+| Product employee | Skills |
+|------------------|--------|
+| P1 Research Agent | S02, S03, S04, S05, S10, S13, S17, S22, S25 |
+| P2 Location Agent | S02, S05, S06, S07, S08, S09, S10, S22 |
+| P3 Budget Agent | S01, S02, S06, S07, S11, S12, S13, S14, S16, S22 |
+| P4 Apartment Analyst | S02, S10, S11, S14, S15, S19, S22 |
+| P5 Communication Agent | S01, S02, S16, S17, S18, S19, S22, S25 |
+| P6 Project Manager Agent | S01, S02, S04, S15, S17, S20, S21, S22, S23, S24, S25, S26 |
+
+### Most shared skills
+
+1. **S02 Fair Housing Guardrails** — all 6 product employees and 8 experts
+2. **S22 Source Citation & Fact Grounding** — all 6 product employees and 5 experts
+3. **S01 DC Housing Law Lookup** — 3 product employees and 7 experts
+4. **S10 Open Data DC Access** — 3 product employees and 5 experts
+
+Build these four first: almost every agent depends on them.
