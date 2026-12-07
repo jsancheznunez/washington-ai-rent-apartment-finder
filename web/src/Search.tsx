@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState, type ReactNode } from "react";
 import { ApiError, searchListings } from "./api";
-import { ANYWHERE, PLACES, PROPERTY_TYPES, QUADRANTS, quadrantOf, type Listing, type ListingsResponse } from "./places";
+import { ANYWHERE, PLACES, PROPERTY_TYPES, QUADRANTS, quadrantOf, type BuildingFacts, type Listing, type ListingsResponse } from "./places";
+import Details, { factLines } from "./Details";
 
 type Props = {
   onMenu: () => void;
@@ -16,7 +17,7 @@ const money = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
 const day = (iso?: string) => (iso ? new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "unknown");
 const bedLabel = (b?: number) => (b == null ? "? bd" : b === 0 ? "Studio" : `${b} bd`);
 
-function askText(l: Listing, r: ListingsResponse): string {
+function askText(l: Listing, r: ListingsResponse, b?: BuildingFacts): string {
   const facts = [
     `Address: ${l.address}`,
     `Listed rent: ${money(l.price)}/month`,
@@ -29,6 +30,7 @@ function askText(l: Listing, r: ListingsResponse): string {
     l.office?.name || l.agent?.name ? `Listed by: ${[l.agent?.name, l.office?.name].filter(Boolean).join(", ")}` : "",
     r.medianPrice ? `Median rent of the ${r.count} results in this search: ${money(r.medianPrice)}` : "",
     `Source: ${r.source}, retrieved ${new Date(r.retrievedAt).toLocaleString("en-US")}`,
+    ...(b?.found ? [`Building record (${b.source}, retrieved ${new Date(b.retrievedAt).toLocaleDateString("en-US")}): ` + factLines(b).map(([k, v]) => `${k}: ${v}`).join("; ")] : []),
   ].filter(Boolean);
   return (
     `I found this apartment in Washington, DC:\n\n${facts.map((f) => `- ${f}`).join("\n")}\n\n` +
@@ -46,6 +48,7 @@ export default function Search({ onMenu, onNeedPasscode, passcodePrompt, onAsk }
   const [types, setTypes] = useState<string[]>([]);
   const [daysOld, setDaysOld] = useState("");
   const [quadrant, setQuadrant] = useState("");
+  const [facts, setFacts] = useState<Record<string, BuildingFacts>>({});
   const [sort, setSort] = useState<Sort>("distance");
   const [result, setResult] = useState<ListingsResponse | null>(null);
   const [error, setError] = useState("");
@@ -268,7 +271,7 @@ export default function Search({ onMenu, onNeedPasscode, passcodePrompt, onAsk }
                   )}
                   {l.priceFlag && <div className="flag">⚠ {l.priceFlag}</div>}
                   <div className="card-actions">
-                    <button className="send" onClick={() => onAsk(askText(l, result))}>
+                    <button className="send" onClick={() => onAsk(askText(l, result, facts[l.id]))}>
                       Ask the team about this one
                     </button>
                     <a
@@ -285,6 +288,12 @@ export default function Search({ onMenu, onNeedPasscode, passcodePrompt, onAsk }
                       </a>
                     )}
                   </div>
+                  <Details
+                    listing={l}
+                    facts={facts[l.id]}
+                    onFacts={(f) => setFacts((m) => ({ ...m, [l.id]: f }))}
+                    onNeedPasscode={onNeedPasscode}
+                  />
                 </article>
               ))}
             </div>

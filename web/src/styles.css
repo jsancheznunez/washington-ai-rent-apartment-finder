@@ -138,3 +138,16 @@ code { background: #eef1f5; padding: 1px 5px; border-radius: 4px; font-size: 0.8
 .card-actions { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
 .card-actions .send { padding: 7px 12px; font-size: 14px; }
 .card-actions .text-btn { text-decoration: none; display: inline-flex; align-items: center; font-size: 14px; }
+
+/* Apartment details panel */
+.details { border-top: 1px solid var(--border); margin-top: 6px; padding-top: 6px; }
+.details-toggle { background: none; border: 0; padding: 2px 0; font-weight: 600; color: var(--side); }
+.details-body { display: flex; flex-direction: column; gap: 10px; padding-top: 6px; }
+.details-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.details-links { display: flex; gap: 6px; flex-wrap: wrap; }
+.details-links a { font-size: 13px; border: 1px solid var(--border); border-radius: 6px; padding: 4px 9px; text-decoration: none; color: var(--text); }
+.details .text-btn { font-size: 13px; }
+.facts-list { display: grid; grid-template-columns: 1fr; gap: 2px; margin: 0 0 6px; font-size: 13px; }
+.facts-list div { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dashed var(--border); padding: 2px 0; }
+.facts-list dt { color: var(--muted); }
+.facts-list dd { margin: 0; text-align: right; }

@@ -86,3 +86,12 @@ export async function searchListings(params: Record<string, string>, signal?: Ab
   if (!res.ok) throw await failure(res);
   return (await res.json()) as import("./places").ListingsResponse;
 }
+
+export async function getBuildingFacts(address: string, signal?: AbortSignal) {
+  const h: Record<string, string> = {};
+  const p = getPasscode();
+  if (p) h["x-app-passcode"] = p;
+  const res = await fetch(`/api/property?${new URLSearchParams({ address })}`, { headers: h, signal });
+  if (!res.ok) throw await failure(res);
+  return (await res.json()) as import("./places").BuildingFacts;
+}

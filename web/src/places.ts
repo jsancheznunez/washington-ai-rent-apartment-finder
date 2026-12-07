@@ -71,3 +71,32 @@ export type ListingsResponse = {
   medianPrice?: number;
   listings: Listing[];
 };
+
+/** Building facts from the public property record (no owner names or mailing addresses). */
+export type BuildingFacts = {
+  found: boolean;
+  lookedUp: string;
+  source: string;
+  retrievedAt: string;
+  recordAddress?: string;
+  propertyType?: string;
+  yearBuilt?: number;
+  unitCount?: number;
+  floorCount?: number;
+  squareFootage?: number;
+  lotSize?: number;
+  zoning?: string;
+  architectureType?: string;
+  exteriorType?: string;
+  cooling?: string;
+  heating?: string;
+  parking?: string;
+  pool?: boolean;
+  hoaFee?: number;
+  lastSaleDate?: string;
+  lastSalePrice?: number;
+  taxAssessment?: { year: number; amount: number };
+  propertyTax?: { year: number; amount: number };
+  ownerType?: string;
+  ownerOccupied?: boolean;
+};

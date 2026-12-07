@@ -6,6 +6,9 @@ A React web app that searches active Washington, DC rental listings and lets you
   - **Ask the team about this one** opens "Ask the whole team" with the listing's facts filled in (true cost, deal check, rent control, scam signs, tour questions). Nothing is sent until you press Send.
   - A listing whose rent is more than 30% below the median of similar results in the same search gets a scam-check warning.
   - DC only: results outside DC (a radius near the city line can reach Maryland or Virginia) are removed.
+  - **Apartment details** (on each card) opens a panel with:
+    - **Find the ad:** links that search the address on Zillow, Apartments.com and Google, for photos, description, amenities and fees. Free.
+    - **Load building facts:** the building's public property record from RentCast: year built, number of units, floors, zoning, heating/cooling, parking, HOA fee, last sale, tax assessment, property tax, owner type and whether the owner lives there. One RentCast request per building; identical lookups are cached for 7 days. Owner names and mailing addresses are never shown. Once loaded, the facts are included when you click **Ask the team about this one**, which helps the team estimate rent control.
   - RentCast gives no link to the original ad, so cards link to a map and, when available, the agent's website.
 
 - **Sidebar:** every agent with its first name, title, voice (personality) and brain (Opus, Sonnet or Haiku), grouped like `docs/expert-roster.md`, with a search box.
@@ -85,6 +88,8 @@ netlify dev
 | `src/Search.tsx` | Listing search page: filters, result cards, "Ask the team about this one" |
 | `src/places.ts` | Search center points, distance helper, listing types (shared with the function) |
 | `netlify/functions/listings.mts` | `GET /api/listings`: RentCast search, DC-only filter, price-outlier warning, edge caching |
+| `src/Details.tsx` | "Apartment details" panel: find-the-ad links and building facts |
+| `netlify/functions/property.mts` | `GET /api/property`: RentCast property record for the building (unit removed), without owner names; cached 7 days |
 | `netlify/functions/route.mts` | `POST /api/route`: the orchestrator picks experts (structured output) |
 | `netlify/lib/claude.mts` | API client, passcode check, input validation, error messages |
 | `../netlify.toml` | Netlify build configuration (repo root) |
