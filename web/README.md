@@ -1,6 +1,12 @@
-# DC Apartment Finder — Expert Chat (web app)
+# DC Apartment Finder — Listing Search + Expert Chat (web app)
 
-A React web app for talking to the 29 agents in this repository.
+A React web app that searches active Washington, DC rental listings and lets you ask the 29 agents in this repository about them.
+
+- **Search apartments** (the start page): choose a center point (U.S. Capitol, Union Station, Navy Yard and others, or anywhere in DC), a radius, bedrooms, maximum rent, minimum bathrooms, property type and how recently it was listed. Results come from the [RentCast API](https://developers.rentcast.io) and can be sorted by distance, rent, $/sq ft or newest. Each card shows rent, beds/baths, size, $/sq ft, address, straight-line distance, listing dates and the listing agent or office.
+  - **Ask the team about this one** opens "Ask the whole team" with the listing's facts filled in (true cost, deal check, rent control, scam signs, tour questions). Nothing is sent until you press Send.
+  - A listing whose rent is more than 30% below the median of similar results in the same search gets a scam-check warning.
+  - DC only: results outside DC (a radius near the city line can reach Maryland or Virginia) are removed.
+  - RentCast gives no link to the original ad, so cards link to a map and, when available, the agent's website.
 
 - **Sidebar:** every agent with its first name, title, voice (personality) and brain (Opus, Sonnet or Haiku), grouped like `docs/expert-roster.md`, with a search box.
 - **Chat window:** one conversation per agent, with Markdown answers. Chats are saved in your browser only. **Profile** shows the agent's job, working style, model, skills and knowledge files.
@@ -12,6 +18,7 @@ A React web app for talking to the 29 agents in this repository.
 Browser (React, no API key)
    │  POST /api/chat   { agent, messages }          -> streamed answer
    │  POST /api/route  { question }                 -> which experts to ask
+   │  GET  /api/listings?near=capitol&beds=1&maxRent=2000  -> DC rental listings  ── reads RENTCAST_API_KEY ──► RentCast API
    ▼
 Netlify Functions (web/netlify/functions)  ── reads ANTHROPIC_API_KEY ──►  Claude API
 ```
@@ -33,11 +40,14 @@ Netlify Functions (web/netlify/functions)  ── reads ANTHROPIC_API_KEY ──
 4. **Leave the build settings alone.** Netlify reads `netlify.toml` at the repo root: base directory `web`, build command `npm run build`, publish directory `dist`, functions in `web/netlify/functions`, Node 22. You don't need to type anything.
 5. **Add the API key.** Before the first deploy (or afterwards, under **Project configuration → Environment variables**), add:
    - `ANTHROPIC_API_KEY` = your key. Set its scope to **Functions** at least, and mark it **secret** if offered.
+   - `RENTCAST_API_KEY` = your RentCast key, for the listing search. Create a RentCast account at <https://www.rentcast.io> and generate a key in its API dashboard (check their current plans; the free tier has a small monthly request allowance). Tick **Contains secret values** and leave **Local development** empty. Without this key the search page shows a setup message; the expert chat still works.
    - *(Recommended)* `APP_PASSCODE` = any passphrase. Without it, anyone who finds your URL can spend your API credit. With it, the app asks for the passcode once and stores it in that browser.
 6. **Deploy.** Click **Deploy**. When the build finishes, open the site URL and pick an agent.
 7. **Changing the key or passcode later:** edit the environment variable, then go to **Deploys → Trigger deploy → Deploy site** so the functions pick it up.
 
 ### Limits to know about
+
+- **RentCast requests:** every new search uses one RentCast request. Identical searches are cached at Netlify's edge for 6 hours, so repeating a search doesn't use more. Watch your usage in the RentCast dashboard.
 
 - Netlify ends a streaming function after about **60 seconds**. Some users report a cut-off at 30 seconds. ([Netlify docs](https://docs.netlify.com/build/functions/api/), [forum report](https://answers.netlify.com/t/streaming-function-hard-terminated-at-exactly-30s-instead-of-documented-60s/172286))
   - Each call here is a single model call with moderate effort, and agents are asked to keep answers under about 400 words, so answers normally finish well within that.
@@ -72,6 +82,9 @@ netlify dev
 | `src/App.tsx` | Sidebar, chat window, team mode |
 | `src/api.ts` | Browser calls to `/api/chat` and `/api/route` (streams NDJSON) |
 | `netlify/functions/chat.mts` | `POST /api/chat`: one agent answers, streamed; also merges a team answer |
+| `src/Search.tsx` | Listing search page: filters, result cards, "Ask the team about this one" |
+| `src/places.ts` | Search center points, distance helper, listing types (shared with the function) |
+| `netlify/functions/listings.mts` | `GET /api/listings`: RentCast search, DC-only filter, price-outlier warning, edge caching |
 | `netlify/functions/route.mts` | `POST /api/route`: the orchestrator picks experts (structured output) |
 | `netlify/lib/claude.mts` | API client, passcode check, input validation, error messages |
 | `../netlify.toml` | Netlify build configuration (repo root) |

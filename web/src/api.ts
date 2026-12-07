@@ -76,3 +76,13 @@ export async function streamChat(
   if (!finished) throw new ApiError(504, "The answer was cut off (the function may have hit Netlify's time limit). Try a narrower question.");
   return { servedBy };
 }
+
+export async function searchListings(params: Record<string, string>, signal?: AbortSignal) {
+  const qs = new URLSearchParams(Object.entries(params).filter(([, v]) => v !== ""));
+  const h: Record<string, string> = {};
+  const p = getPasscode();
+  if (p) h["x-app-passcode"] = p;
+  const res = await fetch(`/api/listings?${qs}`, { headers: h, signal });
+  if (!res.ok) throw await failure(res);
+  return (await res.json()) as import("./places").ListingsResponse;
+}

@@ -54,7 +54,7 @@ Use the agent-builder agent to add an expert on DC parking permits (RPP) and wir
 
 ## Web app (talk to the team in a browser)
 
-`web/` is a React app with a sidebar of every agent (name, personality, model), a chat window, and an **Ask the whole team** option that routes through `expert-orchestrator`. It reads `.claude/agents/`, the skills and `knowledge/` **at build time**, so redeploy after changing an agent or its knowledge folder. Claude API calls run only in Netlify Functions using the `ANTHROPIC_API_KEY` environment variable. `netlify.toml` at the repo root configures the build. Deploy steps: [`web/README.md`](web/README.md).
+`web/` is a React app whose start page is a **DC apartment listing search** (RentCast API, key in the `RENTCAST_API_KEY` Netlify variable) with an **Ask the team about this one** button on each result. It also has a sidebar of every agent (name, personality, model), a chat window, and an **Ask the whole team** option that routes through `expert-orchestrator`. It reads `.claude/agents/`, the skills and `knowledge/` **at build time**, so redeploy after changing an agent or its knowledge folder. Claude API calls run only in Netlify Functions using the `ANTHROPIC_API_KEY` environment variable. `netlify.toml` at the repo root configures the build. Deploy steps: [`web/README.md`](web/README.md).
 
 ## Brains, personalities and knowledge folders
 

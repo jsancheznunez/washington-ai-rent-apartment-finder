@@ -3,7 +3,8 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import agentsData from "./generated/agents.json";
 import { ApiError, getPasscode, routeQuestion, setPasscode, streamChat, type Turn } from "./api";
-import { TEAM, type Agent, type Message, type PanelStep } from "./types";
+import { SEARCH, TEAM, type Agent, type Message, type PanelStep } from "./types";
+import Search from "./Search";
 
 const agents = (agentsData as { agents: Agent[] }).agents;
 const byName = new Map(agents.map((a) => [a.name, a]));
@@ -59,7 +60,7 @@ function ModelBadge({ model }: { model: string }) {
 }
 
 export default function App() {
-  const [selected, setSelected] = useState<string>(TEAM);
+  const [selected, setSelected] = useState<string>(SEARCH);
   const [chats, setChats] = useState<Record<string, Message[]>>(loadChats);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -200,6 +201,25 @@ export default function App() {
     setSidebarOpen(false);
   }
 
+  const passcodeBox = (
+    <>
+      {needPasscode && (
+          <section className="passcode">
+            <span>This site is protected. Enter the passcode:</span>
+            <input type="password" value={passcode} onChange={(e) => setPass(e.target.value)} />
+            <button
+              onClick={() => {
+                setPasscode(passcode);
+                setNeedPasscode(false);
+              }}
+            >
+              Save
+            </button>
+          </section>
+        )}
+    </>
+  );
+
   const header = agent ? (
     <>
       <Avatar agent={agent} />
@@ -227,7 +247,7 @@ export default function App() {
       <aside className="sidebar">
         <div className="brand">
           <div className="brand-title">DC Apartment Finder</div>
-          <div className="brand-sub">{agents.length} experts · talk to any of them</div>
+          <div className="brand-sub">Search DC rentals · ask {agents.length} experts</div>
         </div>
         <input
           className="search"
@@ -237,6 +257,13 @@ export default function App() {
           aria-label="Search agents"
         />
         <nav className="agent-list">
+          <button className={`agent-item ${selected === SEARCH ? "active" : ""}`} onClick={() => select(SEARCH)}>
+            <span className="avatar search-icon">⌕</span>
+            <span className="agent-text">
+              <span className="agent-name">Search apartments</span>
+              <span className="agent-voice">Active DC rental listings</span>
+            </span>
+          </button>
           <button className={`agent-item ${selected === TEAM ? "active" : ""}`} onClick={() => select(TEAM)}>
             <Avatar team />
             <span className="agent-text">
@@ -269,6 +296,18 @@ export default function App() {
         </nav>
       </aside>
 
+      {selected === SEARCH ? (
+        <Search
+          onMenu={() => setSidebarOpen((o) => !o)}
+          onNeedPasscode={() => setNeedPasscode(true)}
+          passcodePrompt={passcodeBox}
+          onAsk={(text) => {
+            setSelected(TEAM);
+            setInput(text);
+            setShowInfo(false);
+          }}
+        />
+      ) : (
       <main className="chat">
         <header className="chat-header">
           <button className="icon-btn menu" onClick={() => setSidebarOpen((o) => !o)} aria-label="Show agents">
@@ -315,20 +354,7 @@ export default function App() {
           </section>
         )}
 
-        {needPasscode && (
-          <section className="passcode">
-            <span>This site is protected. Enter the passcode:</span>
-            <input type="password" value={passcode} onChange={(e) => setPass(e.target.value)} />
-            <button
-              onClick={() => {
-                setPasscode(passcode);
-                setNeedPasscode(false);
-              }}
-            >
-              Save
-            </button>
-          </section>
-        )}
+        {passcodeBox}
 
         <div className="messages">
           {messages.length === 0 && (
@@ -430,6 +456,7 @@ export default function App() {
           Legal information, not legal advice. Verify figures before relying on them. Chats are stored only in this browser.
         </div>
       </main>
+      )}
     </div>
   );
 }

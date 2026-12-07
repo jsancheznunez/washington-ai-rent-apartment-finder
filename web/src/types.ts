@@ -35,3 +35,4 @@ export type Message = {
 };
 
 export const TEAM = "__team__";
+export const SEARCH = "__search__";
