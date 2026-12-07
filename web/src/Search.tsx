@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState, type ReactNode } from "react";
 import { ApiError, searchListings } from "./api";
-import { ANYWHERE, PLACES, PROPERTY_TYPES, type Listing, type ListingsResponse } from "./places";
+import { ANYWHERE, PLACES, PROPERTY_TYPES, QUADRANTS, quadrantOf, type Listing, type ListingsResponse } from "./places";
 
 type Props = {
   onMenu: () => void;
@@ -45,6 +45,7 @@ export default function Search({ onMenu, onNeedPasscode, passcodePrompt, onAsk }
   const [minBaths, setMinBaths] = useState("");
   const [types, setTypes] = useState<string[]>([]);
   const [daysOld, setDaysOld] = useState("");
+  const [quadrant, setQuadrant] = useState("");
   const [sort, setSort] = useState<Sort>("distance");
   const [result, setResult] = useState<ListingsResponse | null>(null);
   const [error, setError] = useState("");
@@ -83,7 +84,7 @@ export default function Search({ onMenu, onNeedPasscode, passcodePrompt, onAsk }
 
   const sorted = useMemo(() => {
     if (!result) return [];
-    const list = [...result.listings];
+    const list = result.listings.filter((l) => !quadrant || (l.quadrant ?? quadrantOf(l.address)) === quadrant);
     const perSqft = (l: Listing) => (l.squareFootage ? l.price / l.squareFootage : Infinity);
     list.sort((a, b) =>
       sort === "price"
@@ -95,7 +96,7 @@ export default function Search({ onMenu, onNeedPasscode, passcodePrompt, onAsk }
             : (a.distanceMiles ?? 99) - (b.distanceMiles ?? 99),
     );
     return list;
-  }, [result, sort]);
+  }, [result, sort, quadrant]);
 
   return (
     <main className="chat search-page">
@@ -172,6 +173,17 @@ export default function Search({ onMenu, onNeedPasscode, passcodePrompt, onAsk }
             <option value="60">60 days</option>
           </select>
         </label>
+        <label>
+          Quadrant
+          <select value={quadrant} onChange={(e) => setQuadrant(e.target.value)}>
+            <option value="">Any</option>
+            {QUADRANTS.map((q) => (
+              <option key={q} value={q}>
+                {{ NE: "Northeast (NE)", NW: "Northwest (NW)", SE: "Southeast (SE)", SW: "Southwest (SW)" }[q]}
+              </option>
+            ))}
+          </select>
+        </label>
         <fieldset className="types">
           <legend>Type</legend>
           {PROPERTY_TYPES.map((t) => (
@@ -205,7 +217,7 @@ export default function Search({ onMenu, onNeedPasscode, passcodePrompt, onAsk }
           <>
             <div className="result-bar">
               <span>
-                <strong>{result.count}</strong> listing{result.count === 1 ? "" : "s"} {result.radiusMiles ? `within ${result.radiusMiles} mi of ${result.center}` : `in ${result.center}`}
+                <strong>{sorted.length}</strong> listing{sorted.length === 1 ? "" : "s"}{quadrant ? ` in ${quadrant}` : ""} {result.radiusMiles ? `within ${result.radiusMiles} mi of ${result.center}` : `in ${result.center}`}
                 {result.medianPrice ? ` · median ${money(result.medianPrice)}/mo` : ""}
               </span>
               <label>
@@ -223,6 +235,11 @@ export default function Search({ onMenu, onNeedPasscode, passcodePrompt, onAsk }
               availability and price with the landlord. Distances are straight-line, not walking or transit time.
             </div>
             {result.count === 0 && <div className="empty">No listings matched. Try a larger radius, a higher max rent or “Any” bedrooms.</div>}
+            {result.count > 0 && sorted.length === 0 && (
+              <div className="empty">
+                None of the {result.count} results are in {quadrant}. Choose “Anywhere in DC” or a center point in {quadrant}, or set Quadrant to Any.
+              </div>
+            )}
             <div className="cards">
               {sorted.map((l) => (
                 <article key={l.id} className="card">

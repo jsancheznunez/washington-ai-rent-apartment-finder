@@ -18,6 +18,16 @@ export const ANYWHERE = "anywhere";
 
 export const PROPERTY_TYPES = ["Apartment", "Condo", "Townhouse", "Single Family", "Multi-Family"] as const;
 
+export const QUADRANTS = ["NE", "NW", "SE", "SW"] as const;
+export type Quadrant = (typeof QUADRANTS)[number];
+
+/** DC addresses carry their quadrant after the street name, e.g. "235 F St NE, Washington, DC". */
+export function quadrantOf(address: string): Quadrant | undefined {
+  const street = address.split(",")[0] ?? "";
+  const m = street.match(/\b(NE|NW|SE|SW)\b/i);
+  return m ? (m[1].toUpperCase() as Quadrant) : undefined;
+}
+
 /** Straight-line distance in miles. */
 export function milesBetween(lat1: number, lon1: number, lat2: number, lon2: number): number {
   const r = 3958.8;
@@ -33,6 +43,7 @@ export type Listing = {
   id: string;
   address: string;
   zipCode?: string;
+  quadrant?: Quadrant;
   latitude?: number;
   longitude?: number;
   propertyType?: string;

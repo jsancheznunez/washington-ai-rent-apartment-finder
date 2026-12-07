@@ -2,7 +2,7 @@
 
 A React web app that searches active Washington, DC rental listings and lets you ask the 29 agents in this repository about them.
 
-- **Search apartments** (the start page): choose a center point (U.S. Capitol, Union Station, Navy Yard and others, or anywhere in DC), a radius, bedrooms, maximum rent, minimum bathrooms, property type and how recently it was listed. Results come from the [RentCast API](https://developers.rentcast.io) and can be sorted by distance, rent, $/sq ft or newest. Each card shows rent, beds/baths, size, $/sq ft, address, straight-line distance, listing dates and the listing agent or office.
+- **Search apartments** (the start page): choose a center point (U.S. Capitol, Union Station, Navy Yard and others, or anywhere in DC), a radius, bedrooms, maximum rent, minimum bathrooms, property type, quadrant (NE, NW, SE, SW; read from the address, so changing it uses no extra RentCast requests) and how recently it was listed. Results come from the [RentCast API](https://developers.rentcast.io) and can be sorted by distance, rent, $/sq ft or newest. Each card shows rent, beds/baths, size, $/sq ft, address, straight-line distance, listing dates and the listing agent or office.
   - **Ask the team about this one** opens "Ask the whole team" with the listing's facts filled in (true cost, deal check, rent control, scam signs, tour questions). Nothing is sent until you press Send.
   - A listing whose rent is more than 30% below the median of similar results in the same search gets a scam-check warning.
   - DC only: results outside DC (a radius near the city line can reach Maryland or Virginia) are removed.

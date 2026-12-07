@@ -3,10 +3,10 @@
 // The RentCast key comes from the RENTCAST_API_KEY environment variable and never reaches the browser.
 import type { Config } from "@netlify/functions";
 import { HttpError, checkPasscode, json } from "../lib/claude.mts";
-import { ANYWHERE, PLACES, PROPERTY_TYPES, milesBetween, type Listing, type ListingsResponse } from "../../src/places.ts";
+import { ANYWHERE, PLACES, PROPERTY_TYPES, milesBetween, quadrantOf, type Listing, type ListingsResponse } from "../../src/places.ts";
 
 const RENTCAST_URL = "https://api.rentcast.io/v1/listings/rental/long-term";
-const MAX_RESULTS = 200;
+const MAX_RESULTS = 500; // RentCast's maximum per request; one request either way
 
 type RentCastContact = { name?: string; phone?: string; email?: string; website?: string };
 type RentCastListing = {
@@ -103,6 +103,7 @@ export default async (req: Request): Promise<Response> => {
         id: r.id,
         address: r.formattedAddress ?? r.addressLine1 ?? r.id,
         zipCode: r.zipCode,
+        quadrant: quadrantOf(r.formattedAddress ?? r.addressLine1 ?? ""),
         latitude: r.latitude,
         longitude: r.longitude,
         propertyType: r.propertyType,
