@@ -45,7 +45,7 @@ export default function Search({ onMenu, onNeedPasscode, passcodePrompt, onAsk }
   const [beds, setBeds] = useState("1");
   const [maxRent, setMaxRent] = useState("2000");
   const [minBaths, setMinBaths] = useState("");
-  const [types, setTypes] = useState<string[]>([]);
+  const [types, setTypes] = useState<string[]>(["Apartment"]);
   const [daysOld, setDaysOld] = useState("");
   const [quadrant, setQuadrant] = useState("");
   const [facts, setFacts] = useState<Record<string, BuildingFacts>>({});
