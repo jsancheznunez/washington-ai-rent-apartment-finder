@@ -44,8 +44,7 @@ Netlify Functions (web/netlify/functions)  ── reads ANTHROPIC_API_KEY ──
 5. **Add the API key.** Before the first deploy (or afterwards, under **Project configuration → Environment variables**), add:
    - `ANTHROPIC_API_KEY` = your key. Set its scope to **Functions** at least, and mark it **secret** if offered.
    - `RENTCAST_API_KEY` = your RentCast key, for the listing search. Create a RentCast account at <https://www.rentcast.io> and generate a key in its API dashboard (check their current plans; the free tier has a small monthly request allowance). Tick **Contains secret values** and leave **Local development** empty. Without this key the search page shows a setup message; the expert chat still works.
-   - *(Recommended)* `SITE_PASSWORD` = a password for the **whole site**. The browser shows a sign-in box before any page loads (type any username unless you also set `SITE_USERNAME`). This works on the free Netlify plan; it runs in `netlify/edge-functions/site-password.ts`. Remove the variable and redeploy to turn it off.
-   - *(Optional)* `SITE_USERNAME` = a required username for that sign-in box.
+   - *(Recommended)* `SITE_PASSWORD` = a password for the **whole site**. Visitors see a page with one password field before anything loads; after entering it, the browser stays signed in for 30 days. Changing the password signs everyone out. This works on the free Netlify plan; it runs in `netlify/edge-functions/site-password.ts`. Remove the variable and redeploy to turn it off.
    - *(Optional)* `APP_PASSCODE` = any passphrase. Without it, anyone who finds your URL can spend your API credit. With it, the app asks for the passcode once and stores it in that browser.
 6. **Deploy.** Click **Deploy**. When the build finishes, open the site URL and pick an agent.
 7. **Changing a key or password later:** edit the environment variable, then go to **Deploys → Trigger deploy → Deploy site** so the functions pick it up.
