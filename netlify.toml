@@ -1,5 +1,6 @@
 # Netlify builds the expert chat app in web/. No extra settings are needed in the Netlify UI:
 # just set the ANTHROPIC_API_KEY environment variable (and optionally APP_PASSCODE).
+# To password-protect the whole site, set SITE_PASSWORD (edge function in web/netlify/edge-functions).
 [build]
   base = "web"
   command = "npm run build"
